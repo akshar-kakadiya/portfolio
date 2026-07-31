@@ -2,11 +2,11 @@ import { educationTimeline } from '../data/educationData';
 
 export default function Education() {
   return (
-    <section id="education" className="py-20 md:py-28 bg-[#0B0F17] text-[#F9FAFB] border-b border-white/5 relative">
+    <section id="education" className="py-12 md:py-16 bg-[#0B0F17] text-[#F9FAFB] border-b border-white/5 relative">
       <div className="max-w-4xl mx-auto px-6 sm:px-8">
         
         {/* Section Header */}
-        <div className="mb-14" data-aos="fade-up">
+        <div className="mb-8" data-aos="fade-up">
           <div className="flex items-center gap-3 mb-2">
             <span className="h-0.5 w-8 bg-[#EF4444]"></span>
             <span className="font-mono text-xs font-bold tracking-widest text-[#EF4444] uppercase">

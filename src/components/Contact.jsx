@@ -47,11 +47,11 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-24 md:py-32 bg-[#0B0F17] text-[#F9FAFB] border-b border-white/5 relative">
+    <section id="contact" className="py-12 md:py-16 bg-[#0B0F17] text-[#F9FAFB] border-b border-white/5 relative">
       <div className="max-w-6xl mx-auto px-6 sm:px-8">
         
         {/* Section Header */}
-        <div className="mb-16 text-center max-w-2xl mx-auto" data-aos="fade-up">
+        <div className="mb-8 text-center max-w-2xl mx-auto" data-aos="fade-up">
           <div className="inline-flex items-center gap-2 mb-3">
             <span className="h-0.5 w-6 bg-[#EF4444]"></span>
             <span className="font-mono text-xs font-bold tracking-widest text-[#EF4444] uppercase">

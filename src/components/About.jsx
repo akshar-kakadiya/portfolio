@@ -1,10 +1,10 @@
 export default function About() {
   return (
-    <section id="about" className="py-24 md:py-32 bg-[#0B0F17] text-[#F9FAFB] relative border-b border-white/5">
+    <section id="about" className="py-12 md:py-16 bg-[#0B0F17] text-[#F9FAFB] relative border-b border-white/5">
       <div className="max-w-5xl mx-auto px-6 sm:px-8">
         
         {/* Section Header */}
-        <div className="mb-14" data-aos="fade-up">
+        <div className="mb-8" data-aos="fade-up">
           <div className="flex items-center gap-3 mb-3">
             <span className="h-0.5 w-10 bg-gradient-to-r from-[#EF4444] to-transparent"></span>
             <span className="font-mono text-xs font-bold tracking-widest text-[#EF4444] uppercase">
@@ -26,15 +26,18 @@ export default function About() {
           <div className="absolute top-0 right-0 w-64 h-64 bg-[#EF4444]/5 blur-3xl rounded-full pointer-events-none" />
 
           <p className="relative z-10">
-            I build software end-to-end — from database design through backend logic to a working interface. I completed my BCA before starting my MCA at PES University, where I've focused on deepening my understanding of full-stack systems: backend development with PHP and MySQL, frontend work with JavaScript, HTML, and CSS, and Firebase for applications needing real-time data and authentication.
+            I don't believe software starts with code. It starts with a problem worth solving.
           </p>
 
           <p className="relative z-10">
-            My current project, Chhatralay ERP, involves designing role-based access, authentication, and real-time data across student, staff, and admin roles. I also completed an SEO internship, working with technical SEO, keyword research, and site performance — experience that shaped how I think about software that needs to be usable and discoverable, not just functional.
+            Technology changes. Frameworks come and go. What stays constant is the ability to understand a problem, question assumptions, and build something people can actually use. That's how I approach every project.
           </p>
-
+          
           <p className="relative z-10">
-            I use modern engineering tools, including AI-assisted development, to work efficiently — but I stay responsible for the architecture, debugging, and the quality of what ships.
+            I'm Akshar Kakadiya, a Software Engineer and MCA student at PES University, Bengaluru. I enjoy building systems that solve practical problems, from ERP platforms to management applications, with a focus on clean architecture, reliability, and long-term maintainability.
+          </p>
+          <p className="relative z-10">
+            For me, code isn't the goal. It's simply the tool that turns good thinking into useful software.
           </p>
 
           {/* Quick Highlight Pillars */}
@@ -49,7 +52,7 @@ export default function About() {
             </div>
             <div className="flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[#EF4444]" />
-              <span>MCA Candidate @ PES Univ</span>
+              <span>MCA @ PES University</span>
             </div>
           </div>
 
