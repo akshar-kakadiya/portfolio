@@ -1,123 +1,137 @@
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import LensToggle from './LensToggle';
-import { useLens } from './LensProvider';
-import resumePdf from '../assets/Ak_resume.pdf';
-
-const navLinks = [
-  { href: '#projects', label: 'Projects' },
-  { href: '#skills', label: 'Skills' },
-  { href: '#education', label: 'Education' },
-  { href: '#contact', label: 'Contact' },
-];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const { lens } = useLens();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 30);
-    window.addEventListener('scroll', handleScroll, { passive: true });
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+    window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const navLinks = [
+    { name: 'Home', href: '#home' },
+    { name: 'About', href: '#about' },
+    { name: 'Skills', href: '#skills' },
+    { name: 'Projects', href: '#projects' },
+    { name: 'Education', href: '#education' },
+    { name: 'Contact', href: '#contact' },
+  ];
+
   return (
-    <>
-      <motion.nav
-        id="navbar"
-        className={`navbar ${scrolled ? 'navbar-scrolled' : ''}`}
-        initial={{ y: -80 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-      >
-        <div className="navbar-inner">
-          <a href="#hero" className="navbar-logo" aria-label="Go to top">
-            <motion.span
-              key={lens}
-              initial={{ rotateY: 90, opacity: 0 }}
-              animate={{ rotateY: 0, opacity: 1 }}
-              transition={{ duration: 0.4 }}
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? 'bg-[#0B0F17]/90 backdrop-blur-xl border-b border-white/10 shadow-2xl py-3.5'
+          : 'bg-transparent py-5'
+      }`}
+    >
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 flex items-center justify-between">
+        
+        {/* Logo / Brand Mark */}
+        <a
+          href="#home"
+          className="group flex items-center gap-3 transition-transform hover:scale-105"
+        >
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#EF4444] to-[#B91C1C] flex items-center justify-center text-white font-mono font-bold text-sm shadow-lg shadow-[#EF4444]/25 border border-white/20">
+            &lt;AK/&gt;
+          </div>
+          <div className="flex flex-col">
+            <span className="font-sans font-bold text-base text-white tracking-tight leading-none group-hover:text-[#EF4444] transition-colors">
+              Akshar Kakadiya
+            </span>
+            <span className="font-mono text-[10px] text-slate-400 uppercase tracking-wider mt-0.5">
+              Full-Stack Developer
+            </span>
+          </div>
+        </a>
+
+        {/* Desktop Nav Links */}
+        <nav className="hidden md:flex items-center gap-1 bg-[#111827]/80 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/10 shadow-inner">
+          {navLinks.map((link) => (
+            <a
+              key={link.name}
+              href={link.href}
+              className="text-xs font-semibold px-4 py-2 rounded-full text-slate-300 hover:text-white hover:bg-white/10 transition-all duration-200"
             >
-              {lens === 'sde' ? '<AK/>' : '{AK}'}
-            </motion.span>
+              {link.name}
+            </a>
+          ))}
+        </nav>
+
+        {/* CTA Button Far Right */}
+        <div className="hidden md:flex items-center gap-4">
+          <a
+            href="https://github.com/akshar-kakadiya"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-slate-400 hover:text-white p-2 rounded-lg hover:bg-white/5 transition-colors"
+            aria-label="GitHub Profile"
+          >
+            <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.93 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0112 6.8c.85 0 1.7.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.16.59.67.5A10.02 10.02 0 0022 12c0-5.523-4.477-10-10-10z" />
+            </svg>
           </a>
 
-          <div className="navbar-center">
-            {navLinks.map((link) => (
-              <a key={link.href} href={link.href} className="navbar-link">
-                {link.label}
-              </a>
-            ))}
-          </div>
+          <a
+            href="#contact"
+            className="text-xs font-bold uppercase tracking-wider px-5 py-2.5 rounded-full bg-gradient-to-r from-[#EF4444] to-[#DC2626] text-white hover:brightness-110 hover:shadow-lg hover:shadow-[#EF4444]/30 active:scale-95 transition-all duration-200 border border-white/20"
+          >
+            Hire Me
+          </a>
+        </div>
 
-          <div className="navbar-right">
+        {/* Mobile Hamburger Button */}
+        <button
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          className="md:hidden text-slate-300 hover:text-white p-2 rounded-xl bg-white/5 border border-white/10"
+          aria-label="Toggle Navigation Menu"
+        >
+          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            {mobileMenuOpen ? (
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            ) : (
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+            )}
+          </svg>
+        </button>
+      </div>
+
+      {/* Mobile Menu Dropdown */}
+      {mobileMenuOpen && (
+        <div className="md:hidden bg-[#0B0F17]/95 backdrop-blur-2xl border-b border-white/10 px-6 py-5 flex flex-col gap-4">
+          {navLinks.map((link) => (
             <a
-              href={resumePdf}
+              key={link.name}
+              href={link.href}
+              onClick={() => setMobileMenuOpen(false)}
+              className="text-sm font-semibold text-slate-300 hover:text-white transition-colors py-1"
+            >
+              {link.name}
+            </a>
+          ))}
+          <div className="pt-3 border-t border-white/10 flex justify-between items-center">
+            <a
+              href="https://github.com/akshar-kakadiya"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-resume-nav"
-              aria-label="Open resume PDF"
+              className="text-xs font-mono text-slate-400 hover:text-white"
             >
-              Resume
-              <svg width="11" height="11" viewBox="0 0 11 11" fill="none" aria-hidden="true">
-                <path d="M2 9L9 2M9 2H4M9 2V7" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
+              GitHub ↗
             </a>
-            <LensToggle />
-            <button
-              className="navbar-mobile-toggle"
-              onClick={() => setMobileOpen(!mobileOpen)}
-              aria-label="Toggle menu"
+            <a
+              href="#contact"
+              onClick={() => setMobileMenuOpen(false)}
+              className="text-xs font-bold uppercase tracking-wider px-5 py-2.5 rounded-full bg-[#EF4444] text-white hover:bg-red-600 transition-colors shadow-md"
             >
-              <span className={`hamburger ${mobileOpen ? 'open' : ''}`}>
-                <span /><span /><span />
-              </span>
-            </button>
+              Hire Me
+            </a>
           </div>
         </div>
-      </motion.nav>
-
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            className="mobile-menu"
-            initial={{ opacity: 0, x: '100%' }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: '100%' }}
-            transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-          >
-            <div className="mobile-menu-inner">
-              {navLinks.map((link, i) => (
-                <motion.a
-                  key={link.href}
-                  href={link.href}
-                  className="mobile-menu-link"
-                  initial={{ opacity: 0, x: 40 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.1 + i * 0.07 }}
-                  onClick={() => setMobileOpen(false)}
-                >
-                  {link.label}
-                </motion.a>
-              ))}
-              <motion.a
-                href="/assets/resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mobile-menu-link mobile-resume-link"
-                initial={{ opacity: 0, x: 40 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.1 + navLinks.length * 0.07 }}
-                onClick={() => setMobileOpen(false)}
-              >
-                Resume ↗
-              </motion.a>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+      )}
+    </header>
   );
 }

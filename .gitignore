@@ -4,9 +4,12 @@
 # production build
 /dist
 
-# misc
+# agent tools & misc
+.agents/
 .DS_Store
 *.pem
+*.png
+*.jpeg
 
 # debug
 npm-debug.log*
