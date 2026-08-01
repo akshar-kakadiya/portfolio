@@ -1,3 +1,5 @@
+import resumePdf from '../assets/Ak_resume-3.pdf';
+
 export default function Hero() {
   return (
     <section
@@ -54,8 +56,21 @@ export default function Hero() {
           </a>
 
           <a
+            href={resumePdf}
+            target="_blank"
+            rel="noopener noreferrer"
+            download="Akshar_Kakadiya_Resume.pdf"
+            className="px-7 py-3.5 rounded-xl bg-[#111827]/80 backdrop-blur-md border border-[#EF4444]/40 text-white font-bold text-sm sm:text-base hover:bg-[#EF4444]/10 hover:border-[#EF4444] hover:scale-105 active:scale-95 transition-all duration-200 inline-flex items-center gap-2"
+          >
+            <svg className="w-4 h-4 text-[#EF4444]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            <span>Download Resume</span>
+          </a>
+
+          <a
             href="#contact"
-            className="px-7 py-3.5 rounded-xl bg-[#111827]/80 backdrop-blur-md border border-white/15 text-white font-bold text-sm sm:text-base hover:bg-white/10 hover:border-white/30 hover:scale-105 active:scale-95 transition-all duration-200 inline-flex items-center gap-2"
+            className="px-7 py-3.5 rounded-xl bg-[#111827]/80 backdrop-blur-md border border-white/15 text-slate-300 font-bold text-sm sm:text-base hover:bg-white/10 hover:text-white hover:scale-105 active:scale-95 transition-all duration-200 inline-flex items-center gap-2"
           >
             <span>Contact Me</span>
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

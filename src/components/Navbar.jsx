@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import resumePdf from '../assets/Ak_resume-3.pdf';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -77,6 +78,16 @@ export default function Navbar() {
           </a>
 
           <a
+            href={resumePdf}
+            target="_blank"
+            rel="noopener noreferrer"
+            download="Akshar_Kakadiya_Resume.pdf"
+            className="text-xs font-semibold px-4 py-2 rounded-full border border-[#EF4444]/40 text-[#EF4444] bg-[#EF4444]/10 hover:bg-[#EF4444] hover:text-white transition-all duration-200"
+          >
+            Resume ↗
+          </a>
+
+          <a
             href="#contact"
             className="text-xs font-bold uppercase tracking-wider px-5 py-2.5 rounded-full bg-gradient-to-r from-[#EF4444] to-[#DC2626] text-white hover:brightness-110 hover:shadow-lg hover:shadow-[#EF4444]/30 active:scale-95 transition-all duration-200 border border-white/20"
           >
@@ -115,12 +126,13 @@ export default function Navbar() {
           ))}
           <div className="pt-3 border-t border-white/10 flex justify-between items-center">
             <a
-              href="https://github.com/akshar-kakadiya"
+              href={resumePdf}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs font-mono text-slate-400 hover:text-white"
+              download="Akshar_Kakadiya_Resume.pdf"
+              className="text-xs font-semibold px-4 py-2 rounded-full border border-[#EF4444] text-[#EF4444]"
             >
-              GitHub ↗
+              Resume ↗
             </a>
             <a
               href="#contact"
